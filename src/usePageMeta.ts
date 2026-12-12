@@ -27,7 +27,7 @@ export function usePageMeta({ title, description, path, noindex = false }: PageM
     setMeta('meta[property="og:title"]', 'property', 'og:title', title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', description);
     setMeta('meta[property="og:url"]', 'property', 'og:url', ORIGIN + path);
-    setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex' : 'index, follow');
+    setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');

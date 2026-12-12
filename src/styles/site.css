@@ -1440,3 +1440,100 @@ dd {
   gap: 0.75rem;
   margin-top: 2rem;
 }
+
+/* ------------------------------------------------------------------ */
+/* Workout (private page, /workout)                                     */
+/* ------------------------------------------------------------------ */
+
+.workout__days {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 960px) {
+  .workout__days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.workout__day,
+.workout__notes {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.workout__notes {
+  margin-top: 1.5rem;
+  max-width: 54rem;
+}
+
+.workout__day-title {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.workout__day-name {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.workout__list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workout__item {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.workout__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  font-weight: 600;
+}
+
+.workout__tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+}
+
+.workout__sets {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.workout__note-list {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
