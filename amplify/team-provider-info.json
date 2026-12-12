@@ -19,7 +19,7 @@
         },
         "sendEmailFunction": {
           "deploymentBucketName": "amplify-diegopitsillidisport-dev-8fd4f-deployment",
-          "s3Key": "amplify-builds/sendEmailFunction-395a6c42617158346278-build.zip"
+          "s3Key": "amplify-builds/sendEmailFunction-37516175756654455071-build.zip"
         }
       }
     }

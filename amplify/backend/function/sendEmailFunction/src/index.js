@@ -55,14 +55,17 @@ exports.handler = async (event) => {
     };
   }
 
+  // Reply goes straight to the visitor, but only for a plausible single address.
+  const replyTo = typeof email === 'string' ? email.trim() : '';
+  const validReplyTo = replyTo.length <= 254 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(replyTo);
+
   // Prepare the email parameters.
-  console.log('A', process.env.SENDER_EMAIL)
-  console.log('B', process.env.RECIPIENT_EMAIL)
   const params = {
     Source: process.env.SENDER_EMAIL,
     Destination: {
       ToAddresses: [process.env.RECIPIENT_EMAIL],
     },
+    ...(validReplyTo ? { ReplyToAddresses: [replyTo] } : {}),
     Message: {
       Subject: { Data: `Portfolio Contact: Message from ${name}` },
       Body: {

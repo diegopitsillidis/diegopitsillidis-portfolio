@@ -69,7 +69,9 @@
             },
             "REGION": {
               "Ref": "AWS::Region"
-            }
+            },
+            "SENDER_EMAIL": "contact@diegopitsillidis.com",
+            "RECIPIENT_EMAIL": "diego.pitsillides@gmail.com"
           }
         },
         "Role": {
