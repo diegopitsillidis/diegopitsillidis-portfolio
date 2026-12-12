@@ -1,18 +1,27 @@
-import React from 'react';
+import { MINESWEEPER_URL } from '../../config';
+import { useEmbedHeight } from './useEmbedHeight';
 
-const Minesweeper: React.FC = () => {
-  // For now, you can embed an iframe or a simplified demo.
+/** The Minesweeper game is a separate React app; it posts its height so the frame fits the board. */
+export default function Minesweeper() {
+  const { frameRef, height } = useEmbedHeight(
+    MINESWEEPER_URL,
+    'minesweeper:height',
+  );
+
   return (
-    <div data-testid="minesweeper-preview" className="p-4 border rounded">
-      <h2 className="text-xl font-bold">React Minesweeper</h2>
+    <div
+      data-testid="minesweeper-preview"
+      className="embed embed--minesweeper"
+      style={height ? { height } : undefined}
+      data-sized={height !== null}
+    >
       <iframe
-        src="https://master.d2h1ss9oz1hikk.amplifyapp.com/"
-        title="Minesweeper Demo"
-        className="w-full h-[600px]"
-        frameBorder="0"
+        ref={frameRef}
+        src={MINESWEEPER_URL}
+        title="React Minesweeper"
+        loading="lazy"
+        className="embed__frame"
       />
     </div>
   );
-};
-
-export default Minesweeper;
+}

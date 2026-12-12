@@ -1,136 +1,159 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { bubbleSortGenerator, SortStep } from '../../algorithms/bubbleSortGenerator';
-import { insertionSortGenerator } from '../../algorithms/insertionSortGenerator';
-import { selectionSortGenerator } from '../../algorithms/selectionSortGenerator';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import BenchmarkView from './BenchmarkView';
+import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
+import RaceView from './RaceView';
+import type { VisSettings } from './settings';
+import { parseShareState, serializeShareState, type Mode } from './shareState';
+import SingleView from './SingleView';
+import type { AlgorithmId } from '../../algorithms/sorting/types';
+import { LinkIcon } from './icons';
+import './SortingVis.css';
 
-enum AlgorithmType {
-    bubble = 'Bubble',
-    insertion = 'Insertion',
-    selection = 'Selection',
-}
+const MODES: ReadonlyArray<{ readonly id: Mode; readonly label: string }> = [
+  { id: 'single', label: 'Single' },
+  { id: 'race', label: 'Race' },
+  { id: 'benchmark', label: 'Benchmark' },
+];
 
-const SortingVis: React.FC = () => {
-  const [steps, setSteps] = useState<SortStep[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [algorithm, setAlgorithm] = useState<AlgorithmType>(AlgorithmType.bubble);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+/** Sorting algorithm visualiser: animate one algorithm, race several, or benchmark them. */
+export default function SortingVis() {
+  const id = useId();
+  // A shared link (?sv=race&algos=…) restores the exact view; otherwise the defaults apply.
+  const [initial] = useState(() =>
+    parseShareState(
+      typeof window === 'undefined' ? '' : window.location.search,
+    ),
+  );
+  const [mode, setMode] = useState<Mode>(initial.mode);
+  const [settings, setSettings] = useState<VisSettings>(initial.settings);
+  const [single, setSingle] = useState<AlgorithmId>(initial.single);
+  const [race, setRace] = useState<readonly AlgorithmId[]>(initial.race);
+  const [bench, setBench] = useState<readonly AlgorithmId[]>(initial.bench);
+  const [benchN, setBenchN] = useState(initial.benchN);
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
 
-  // Generate steps based on the selected algorithm and a new random array
-  const generateSteps = (alg: AlgorithmType) => {
-    const arr = Array.from({ length: 20 }, () => Math.floor(Math.random() * 100));
-    let gen: Generator<SortStep>;
-    switch (alg) {
-        case AlgorithmType.bubble:
-            gen = bubbleSortGenerator(arr);
-            break;
-        case AlgorithmType.insertion:
-            gen = insertionSortGenerator(arr);
-            break;
-        case AlgorithmType.selection:
-            gen = selectionSortGenerator(arr);
-            break;
-        default:
-            throw new Error('Unknown algorithm type');
-    }
-    const allSteps: SortStep[] = [];
-    for (const step of gen) {
-      allSteps.push(step);
-    }
-    setSteps(allSteps);
-    setCurrentIndex(0);
+  useEffect(() => {
+    if (copied === 'idle') return;
+    const timer = window.setTimeout(() => setCopied('idle'), 2400);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  const shareUrl = () => {
+    const query = serializeShareState({
+      mode,
+      settings,
+      single,
+      race,
+      bench,
+      benchN,
+    });
+    return `${window.location.origin}${window.location.pathname}${query}#sorting`;
   };
 
-  // When the selected algorithm changes, generate new steps
-  useEffect(() => {
-    generateSteps(algorithm);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [algorithm]);
-
-  function startAnimation() {
-    if (timerRef.current) return; // Already running
-    timerRef.current = setInterval(() => {
-      setCurrentIndex(prev => {
-        if (prev < steps.length - 1) {
-          return prev + 1;
-        } else {
-          clearInterval(timerRef.current!);
-          timerRef.current = null;
-          return prev;
-        }
-      });
-    }, 50);
-  }
-
-  function pauseAnimation() {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
+  const copyLink = async () => {
+    const url = shareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied('copied');
+    } catch {
+      setCopied('failed');
     }
-  }
+    // keep the address bar in step, so the page itself can be bookmarked or shared from the browser
+    window.history.replaceState(window.history.state, '', url);
+  };
+  const reducedMotion = usePrefersReducedMotion();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  function resetAnimation() {
-    pauseAnimation();
-    setCurrentIndex(0);
-  }
+  // Tabs follow the WAI-ARIA pattern: one tab stop, arrow keys move focus and selection together.
+  const onTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    const last = MODES.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    };
+    const target = targets[event.key] ?? null;
+    if (target === null) return;
+    event.preventDefault();
+    setMode(MODES[target].id);
+    tabRefs.current[target]?.focus();
+  };
 
-  const currentStep = steps[currentIndex] ?? { array: [], swappedIndices: null };
+  const viewProps = {
+    settings,
+    onSettingsChange: setSettings,
+    autoPlay: !reducedMotion,
+  };
 
   return (
-    <div>
-      <h2 className="text-xl font-bold mb-2">
-        {`${algorithm} Sort Visualization`}
-      </h2>
-
-      {/* Algorithm Selection */}
-      <div className="mb-4">
-        <label htmlFor="algorithm" className="mr-2 font-semibold">
-          Choose Algorithm:
-        </label>
-        <select
-          id="algorithm"
-          value={algorithm}
-          onChange={(e) => setAlgorithm(e.target.value as AlgorithmType)}
-          className="p-2 border rounded"
-        >
-          <option value={AlgorithmType.bubble}>Bubble Sort</option>
-          <option value={AlgorithmType.insertion}>Insertion Sort</option>
-          <option value={AlgorithmType.selection}>Selection Sort</option>
-        </select>
-      </div>
-
-      {/* Vertical Bars Visualization */}
-      <div className="flex items-end space-x-2 h-80 border p-2">
-        {currentStep.array.map((value, idx) => {
-          const isSwapped =
-            currentStep.swappedIndices && currentStep.swappedIndices.includes(idx);
-          return (
-            <div
-              key={idx}
-              className={`w-8 flex flex-col justify-end border ${
-                isSwapped ? 'bg-red-300' : 'bg-blue-200'
-              }`}
-              style={{ height: `${value * 3}px` }} // Scale the height as needed
+    <div className="sv">
+      <div className="sv-tabbar">
+        <div className="sv-tabs" role="tablist" aria-label="Visualiser mode">
+          {MODES.map((m, index) => (
+            <button
+              key={m.id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`${id}-tab-${m.id}`}
+              aria-selected={mode === m.id}
+              tabIndex={mode === m.id ? 0 : -1}
+              className="sv-tab"
+              onClick={() => setMode(m.id)}
+              onKeyDown={(e) => onTabKeyDown(e, index)}
             >
-              <span className="text-xs text-center">{value}</span>
-            </div>
-          );
-        })}
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="sv-share"
+          onClick={() => void copyLink()}
+        >
+          <LinkIcon />
+          <span>{copied === 'copied' ? 'Link copied' : 'Copy link'}</span>
+        </button>
+        <span className="sv-visually-hidden" role="status" aria-live="polite">
+          {copied === 'copied'
+            ? 'Link to this view copied'
+            : copied === 'failed'
+              ? 'Could not copy; the link is now in the address bar'
+              : ''}
+        </span>
       </div>
-
-      {/* Controls */}
-      <div className="mt-4 space-x-2">
-        <button className="px-4 py-2 bg-green-500 text-white" onClick={startAnimation}>
-          Start
-        </button>
-        <button className="px-4 py-2 bg-yellow-500 text-white" onClick={pauseAnimation}>
-          Pause
-        </button>
-        <button className="px-4 py-2 bg-blue-500 text-white" onClick={resetAnimation}>
-          Reset
-        </button>
+      <div
+        role="tabpanel"
+        aria-labelledby={`${id}-tab-${mode}`}
+        className="sv-panel"
+      >
+        {mode === 'single' ? (
+          <SingleView
+            {...viewProps}
+            algorithmId={single}
+            onAlgorithmChange={setSingle}
+          />
+        ) : null}
+        {mode === 'race' ? (
+          <RaceView {...viewProps} selected={race} onSelectedChange={setRace} />
+        ) : null}
+        {mode === 'benchmark' ? (
+          <BenchmarkView
+            settings={settings}
+            onSettingsChange={setSettings}
+            selected={bench}
+            onSelectedChange={setBench}
+            n={benchN}
+            onNChange={setBenchN}
+          />
+        ) : null}
       </div>
     </div>
   );
-};
-
-export default SortingVis;
+}

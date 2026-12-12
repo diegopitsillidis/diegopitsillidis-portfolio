@@ -12,6 +12,8 @@
     "test:debug": "react-scripts --inspect-brk test --runInBand --no-cache"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
     "axios": "^1.8.4",
     "dotenv": "^16.4.7",
     "react": "^19.0.0",

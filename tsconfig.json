@@ -1,16 +1,7 @@
 {
+  "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
-  ],
-  "compilerOptions": {
-      "downlevelIteration": true,
-      "target": "es2015",
-      "module": "commonjs",
-      "strict": true,
-      "jsx": "react-jsx",
-      "esModuleInterop": true,
-      "types": ["node", "jest", "@testing-library/jest-dom"]
-  },
-  "include": ["src"]
+  ]
 }

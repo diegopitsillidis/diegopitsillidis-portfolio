@@ -1,0 +1,774 @@
+{
+  "_note": "Transcribed from the API response shown in the session (it was returned inline, not saved to disk). Every field below is as returned; last_updated_time values omitted. The 3 other submitted keywords were not in DataForSEO's database and were not charged.",
+  "version": "0.1.20261210",
+  "status_code": 20000,
+  "cost": 0.01224,
+  "tasks": [
+    {
+      "id": "12121718-3238-0607-0000-56b182a1a103",
+      "cost": 0.01224,
+      "data": {
+        "api": "dataforseo_labs",
+        "function": "keyword_overview",
+        "location_code": 2196,
+        "language_code": "el",
+        "tag": "cy-el-greek",
+        "keywords": [
+          "κατασκευή ιστοσελίδων λεμεσός",
+          "κατασκευή ιστοσελίδων κύπρος",
+          "σχεδιασμός ιστοσελίδων λεμεσός",
+          "ψηφιακό μάρκετινγκ λεμεσός",
+          "eshop κύπρος"
+        ]
+      },
+      "result": [
+        {
+          "location_code": 2196,
+          "language_code": "el",
+          "items_count": 2,
+          "items": [
+            {
+              "se_type": "google",
+              "keyword": "κατασκευή ιστοσελίδων κύπρος",
+              "location_code": 2196,
+              "language_code": "el",
+              "search_partners": false,
+              "keyword_info": {
+                "se_type": "google",
+                "competition": null,
+                "competition_level": null,
+                "cpc": null,
+                "search_volume": null,
+                "categories": [
+                  10007,
+                  11493,
+                  13418
+                ],
+                "monthly_searches": [
+                  {
+                    "year": 2026,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 10,
+                    "search_volume": 0
+                  }
+                ],
+                "search_volume_trend": {
+                  "monthly": 0,
+                  "quarterly": 0,
+                  "yearly": 0
+                }
+              },
+              "keyword_properties": {
+                "se_type": "google",
+                "core_keyword": null,
+                "keyword_difficulty": null,
+                "detected_language": "el",
+                "is_another_language": false
+              },
+              "search_intent_info": {
+                "se_type": "google",
+                "main_intent": "navigational",
+                "foreign_intent": [
+                  "commercial",
+                  "informational"
+                ]
+              }
+            },
+            {
+              "se_type": "google",
+              "keyword": "κατασκευή ιστοσελίδων λεμεσός",
+              "location_code": 2196,
+              "language_code": "el",
+              "search_partners": false,
+              "keyword_info": {
+                "se_type": "google",
+                "competition": null,
+                "competition_level": null,
+                "cpc": null,
+                "search_volume": null,
+                "categories": [
+                  10007,
+                  11493,
+                  13418
+                ],
+                "monthly_searches": [
+                  {
+                    "year": 2026,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2026,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2025,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2024,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2023,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2022,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 10,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 9,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 8,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 7,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 6,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 5,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 4,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 3,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 2,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2021,
+                    "month": 1,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2020,
+                    "month": 12,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2020,
+                    "month": 11,
+                    "search_volume": 0
+                  },
+                  {
+                    "year": 2020,
+                    "month": 10,
+                    "search_volume": 0
+                  }
+                ],
+                "search_volume_trend": {
+                  "monthly": 0,
+                  "quarterly": 0,
+                  "yearly": 0
+                }
+              },
+              "keyword_properties": {
+                "se_type": "google",
+                "core_keyword": null,
+                "keyword_difficulty": null,
+                "detected_language": "el",
+                "is_another_language": false
+              },
+              "search_intent_info": {
+                "se_type": "google",
+                "main_intent": "commercial",
+                "foreign_intent": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
