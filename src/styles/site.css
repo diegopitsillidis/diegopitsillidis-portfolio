@@ -851,42 +851,186 @@ dd {
 }
 
 .services__steps {
+  --node: 2.75rem;
+  --rail-line: rgba(243, 241, 236, 0.28);
+  position: relative;
   display: grid;
-  gap: 1.75rem;
+  gap: 2rem;
   margin: clamp(4rem, 8vw, 6rem) 0 0;
-  padding: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(243, 241, 236, 0.28);
+}
+
+/* the rail runs through the node centres: vertical on phones, horizontal on wide screens */
+.services__rail {
+  position: absolute;
+  top: calc(var(--node) / 2);
+  bottom: var(--rail-end, calc(var(--node) / 2));
+  left: calc(var(--node) / 2 - 1px);
+  width: 2px;
+  background: var(--rail-line);
+  overflow: hidden;
+}
+
+.services__rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--on-accent);
+  transform-origin: top;
 }
 
 .services__step {
+  position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 0.9rem;
-  row-gap: 0.35rem;
+  grid-template-columns: var(--node) 1fr;
+  column-gap: 1.1rem;
+  row-gap: 0.3rem;
+  align-items: start;
+  align-content: start;
 }
 
-.services__step-index {
+.services__step-node {
   grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid var(--on-accent);
+  border-radius: 6px;
+  background: var(--on-accent);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--on-accent-2);
-  padding-top: 0.2rem;
+  font-weight: 600;
+  position: relative;
+}
+
+/* the last stage loops: measure, improve, repeat */
+.services__step:last-child .services__step-node::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--on-accent);
+  border-radius: 9px;
+  opacity: 0;
 }
 
 .services__step-title {
   font-size: 1.15rem;
   font-weight: 650;
+  padding-top: 0.55rem;
 }
 
 .services__step-text {
   color: var(--on-accent-2);
+  max-width: 22rem;
 }
 
 @media (min-width: 860px) {
   .services__steps {
     grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
+  }
+  .services__rail {
+    top: calc(var(--node) / 2 - 1px);
+    bottom: auto;
+    left: calc(var(--node) / 2);
+    right: calc(25% - 1.5rem - var(--node) / 2);
+    width: auto;
+    height: 2px;
+  }
+  .services__rail-fill {
+    transform-origin: left;
+  }
+  .services__step {
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
+  }
+  .services__step-node {
+    grid-row: auto;
+    margin-bottom: 1rem;
+  }
+  .services__step-title {
+    padding-top: 0;
+  }
+}
+
+/* pipeline run: content is visible by default; motion only refines it */
+@media (prefers-reduced-motion: no-preference) {
+  .services__steps[data-state='armed'] .services__rail-fill {
+    transform: scaleY(0);
+  }
+  .services__steps[data-state='armed'] .services__step-node {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--rail-line);
+  }
+  .services__steps[data-state='armed'] .services__step-title,
+  .services__steps[data-state='armed'] .services__step-text {
+    opacity: 0.45;
+  }
+  .services__steps[data-state='run'] .services__rail-fill {
+    animation: rail-run-y 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .services__steps[data-state='run'] .services__step-node {
+    animation: node-on 320ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 400ms + 80ms);
+  }
+  .services__steps[data-state='run'] .services__step-title,
+  .services__steps[data-state='run'] .services__step-text {
+    animation: step-on 420ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 400ms + 120ms);
+  }
+  .services__steps[data-state='run'] .services__step:last-child .services__step-node::after {
+    animation: loop-pulse 2400ms var(--ease-out) 1600ms infinite;
+  }
+  @media (min-width: 860px) {
+    .services__steps[data-state='armed'] .services__rail-fill {
+      transform: scaleX(0);
+    }
+    .services__steps[data-state='run'] .services__rail-fill {
+      animation-name: rail-run-x;
+    }
+  }
+}
+
+@keyframes rail-run-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rail-run-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes node-on {
+  from {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--rail-line);
+    transform: scale(0.9);
+  }
+}
+
+@keyframes step-on {
+  from {
+    opacity: 0.45;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes loop-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
   }
 }
 
