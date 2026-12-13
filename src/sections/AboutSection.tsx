@@ -18,7 +18,7 @@ export default function AboutSection({ headingLevel = 2 }: { headingLevel?: 1 | 
         </figure>
         <div className="about__text">
           <Heading id="about-title" className="section__title">
-            Software should be correct first, then fast, then beautiful, and good work doesn’t stop at the first.
+            Correct. Scalable. Maintainable. Secure. Built to last.
           </Heading>
           <p>
             Full-stack software developer with a First Class Honours degree in Computer Application Development. Day-to-day
