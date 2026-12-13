@@ -68,11 +68,11 @@ export default function ContactSection({ headingLevel = 2 }: { headingLevel?: 1 
       <div className="section__inner contact__grid">
         <div className="contact__intro">
           <Heading id="contact-title" className="section__title">
-            Tell me what you’re building.
+            What are you building?
           </Heading>
           <p className="section__intro">
-            A new site, a store that should sell more, or a role you think I’d fit: send a few lines and I’ll reply within
-            two working days.
+            A new site, a store that should sell more, or an engineering role: send a few lines and get a reply within two
+            working days.
           </p>
           <a className="contact__email" href={`mailto:${CONTACT_EMAIL}`}>
             <Icon name="mail" /> {CONTACT_EMAIL}
@@ -148,7 +148,7 @@ export default function ContactSection({ headingLevel = 2 }: { headingLevel?: 1 
               {status.kind === 'sending' ? 'Sending…' : 'Send message'} <Icon name="arrow-right" />
             </button>
             <p className="contact__status" role="status" aria-live="polite">
-              {status.kind === 'sent' && 'Thanks, it’s in my inbox. I’ll reply within two working days.'}
+              {status.kind === 'sent' && 'Thanks, your message has arrived. Expect a reply within two working days.'}
               {status.kind === 'error' && status.message}
             </p>
           </div>

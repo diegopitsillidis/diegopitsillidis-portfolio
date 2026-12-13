@@ -7,53 +7,49 @@ interface Offer {
   forWho: string;
   deliverables: string[];
   included: string[];
-  promise: string;
   topic: ContactTopic;
 }
 
 const offers: Offer[] = [
   {
     name: 'The Launch Build',
-    forWho: 'For businesses that need a new website or Shopify store that looks credible and actually sells.',
+    forWho: 'For a new website or Shopify store that looks credible and sells.',
     deliverables: [
-      'A custom-designed website or Shopify store, built and launched on your domain.',
-      'Mobile-first and fast, with SEO foundations from day one: clean structure, structured data, sitemap, page speed.',
-      'Analytics and conversion tracking set up, so you can see what is working.',
-      'Everything in your name: the domain, the accounts and the code.',
+      'A custom React website or Shopify store, launched on your domain.',
+      'Fast on phones, with SEO built in: structure, structured data, sitemap.',
+      'Analytics and conversion tracking from day one.',
+      'You own everything: domain, accounts and code.',
     ],
     included: [
-      'Google Business Profile set up or cleaned up',
-      'A recorded walkthrough showing how to edit your own content',
+      'Google Business Profile set up',
+      'A video walkthrough for editing your content',
       '30 days of post-launch fixes',
     ],
-    promise:
-      'You approve a working design preview before the full build starts. If it still isn’t right after revisions, you can walk away and pay only for the preview.',
     topic: 'A new website',
   },
   {
     name: 'The Growth Sprint',
-    forWho: 'For businesses whose site already exists but doesn’t bring in enough enquiries or sales.',
+    forWho: 'For a site that exists but brings in too few enquiries or sales.',
     deliverables: [
-      'A technical SEO audit, with the fixes made for you, not just a PDF listing them.',
-      'A keyword and content plan built around how your customers actually search.',
-      'Google and Meta ads set up with proper conversion tracking.',
-      'A plain-English report every month: what was done, what moved, what comes next.',
+      'A technical SEO audit, with the fixes made, not just listed.',
+      'A keyword plan built on how your customers search.',
+      'Google and Meta ads with proper conversion tracking.',
+      'A plain-English report every month.',
     ],
     included: [
-      'Landing-page changes and A/B tests where the data points to them',
-      'Review-request emails for happy customers',
-      'Search Console and analytics dashboards you can read',
+      'Landing-page A/B tests where the data points',
+      'Review requests to happy customers',
+      'Dashboards you can actually read',
     ],
-    promise: 'No ad spend goes live without your approval, and budgets are capped. Month to month, with no lock-in.',
     topic: 'SEO & ads',
   },
 ];
 
 const steps = [
-  { title: 'Call', text: 'A 20-minute call about your business, your customers and what a win looks like.' },
-  { title: 'Preview', text: 'You see a working design early, not a surprise at the end.' },
-  { title: 'Build', text: 'I handle design, development, hosting, SEO and tracking. You send content and answer questions.' },
-  { title: 'Launch & grow', text: 'Go live, measure, and improve what the numbers point to.' },
+  { title: 'Call', text: '20 minutes on your business and what a win looks like.' },
+  { title: 'Design', text: 'A working design early. No surprises at the end.' },
+  { title: 'Build', text: 'Development, hosting, SEO and tracking, handled.' },
+  { title: 'Launch & grow', text: 'Go live, measure, improve.' },
 ];
 
 export default function Services() {
@@ -65,9 +61,8 @@ export default function Services() {
             Need a website that brings in customers? Hire the engineer who built these.
           </h2>
           <p className="section__intro">
-            Most small-business sites look fine and do nothing. I build sites the way I build software: fast, measured,
-            and finished properly. Then I help you get people to them. You get one person who owns the whole job, from
-            the first design to the ad account.
+            Fast, measured sites, then the SEO and ads that bring people to them. One person owns the whole job, from first
+            design to ad account.
           </p>
         </header>
 
@@ -94,7 +89,6 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-              <p className="offer__promise">{offer.promise}</p>
               <Link
                 to={{ pathname: '/', hash: '#contact' }}
                 state={{ topic: offer.topic }}
@@ -120,8 +114,7 @@ export default function Services() {
 
         <div className="services__close">
           <p className="services__capacity">
-            I take on a few projects at a time so each one gets my full attention. Tell me your timeline and I’ll
-            tell you honestly when I can start.
+            Only a few projects run at a time. Share your timeline for an honest start date.
           </p>
           <Link to="/#contact" className="btn btn--bone btn--lg">
             Start a project <Icon name="arrow-right" />

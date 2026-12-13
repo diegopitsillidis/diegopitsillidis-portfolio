@@ -1,4 +1,5 @@
 import Hero from '../sections/Hero';
+import Timelines from '../sections/Timelines';
 import Work from '../sections/Work';
 import LabTeaser from '../sections/LabTeaser';
 import Services from '../sections/Services';
@@ -8,15 +9,16 @@ import { usePageMeta } from '../usePageMeta';
 
 export default function Home() {
   usePageMeta({
-    title: 'Diego Pitsillidis | Software Engineer & Web Developer in Limassol, Cyprus',
+    title: 'Web Design Limassol | Diego Pitsillidis, Software Engineer',
     description:
-      'Full-stack software engineer in Limassol, Cyprus (.NET, Angular, React, AWS). Custom websites, Shopify stores, SEO and ads for businesses, plus interactive algorithm visualizers.',
+      'Web design in Limassol and across Cyprus by a software engineer: fast React websites and Shopify stores, built to be found on Google, plus SEO and ads.',
     path: '/',
   });
 
   return (
     <>
       <Hero />
+      <Timelines />
       <Work />
       <Services />
       <AboutSection />

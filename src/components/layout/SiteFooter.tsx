@@ -6,7 +6,7 @@ export default function SiteFooter() {
     <footer className="site-footer on-ink">
       <div className="site-footer__inner">
         <p className="site-footer__line">
-          Diego Pitsillidis, software engineer in Limassol, Cyprus.
+          Software engineer in Limassol, Cyprus.
         </p>
         <ul className="site-footer__links">
           <li>

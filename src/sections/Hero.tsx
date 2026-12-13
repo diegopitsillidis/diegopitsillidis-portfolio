@@ -11,11 +11,12 @@ export default function Hero() {
       <HeroField interactionRef={heroRef} />
       <div className="hero__copy">
         <h1 id="hero-title" className="hero__title">
-          Diego Pitsillidis builds websites that bring Cyprus businesses customers.
+          <span className="sr-only">Diego Pitsillidis: </span>
+          Websites that bring Cyprus businesses customers.
         </h1>
         <p className="hero__lede">
-          Websites and Shopify stores, designed, built and grown by one engineer in Limassol. I build them the way I
-          build software in .NET, Angular and React: tested, measured and finished properly.
+          Custom React sites and Shopify stores, designed, built and grown by one engineer in Limassol, with the same
+          care as production software in .NET, Angular and React: tested, measured and finished properly.
         </p>
         <div className="hero__actions">
           <Link to="/#contact" className="btn btn--accent">

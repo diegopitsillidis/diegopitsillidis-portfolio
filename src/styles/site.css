@@ -841,20 +841,9 @@ dd {
   color: var(--on-accent-2);
 }
 
-.offer__promise {
-  margin-top: 1.75rem;
-  padding: 1rem 1.1rem;
-  background: var(--accent-deep);
-  border-radius: 6px;
-  line-height: 1.5;
-}
-
 @media (min-width: 960px) {
   .services__offers {
     grid-template-columns: 1fr 1fr;
-  }
-  .offer__promise {
-    margin-top: auto;
   }
   .offer__list--quiet {
     margin-bottom: 1.75rem;
@@ -1430,6 +1419,12 @@ dd {
   margin-top: 1.25rem;
 }
 
+@media (min-width: 960px) {
+  .offer__cta {
+    margin-top: auto;
+  }
+}
+
 .lab-close .section__intro {
   margin-top: 1rem;
 }
@@ -1536,4 +1531,297 @@ dd {
   gap: 0.6rem;
   line-height: 1.55;
   color: var(--ink-2);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Timelines: the same business, two websites, one year                 */
+/* ------------------------------------------------------------------ */
+
+.timelines {
+  padding: var(--section-y) 0;
+  border-top: 1px solid var(--ink-line);
+}
+
+.timelines__head {
+  max-width: 56rem;
+}
+
+.timelines__track {
+  position: relative;
+  height: 330vh;
+}
+
+.timelines__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-top: 72px;
+  display: flex;
+  align-items: center;
+}
+
+.timelines__track--static {
+  height: auto;
+}
+
+.timelines__track--static .timelines__stage {
+  position: static;
+  height: auto;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 0;
+}
+
+.timelines__board {
+  width: 100%;
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.timelines__clock {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.5vw, 1.75rem);
+}
+
+.timelines__month {
+  flex: none;
+  min-width: 10.5ch;
+  font-family: var(--font-mono);
+  font-size: clamp(1.15rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+
+.timelines__ticks {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timelines__ticks li {
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--ink-line);
+  transition: background-color 240ms var(--ease-out);
+}
+
+.timelines__ticks li.is-past {
+  background: var(--accent-light);
+}
+
+.timelines__lanes {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 900px) {
+  .timelines__lanes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lane {
+  display: grid;
+  gap: clamp(0.75rem, 1.6vw, 1.1rem);
+  padding: clamp(1rem, 2.2vw, 1.6rem);
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+}
+
+.lane__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lane__name {
+  max-width: 14ch;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 650;
+  font-stretch: 106%;
+  line-height: 1.2;
+  color: var(--bone);
+}
+
+.lane__count {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.lane__number {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.lane--generated .lane__number {
+  color: var(--bone-2);
+}
+
+.lane--engineered .lane__number {
+  color: var(--accent-light);
+}
+
+.lane__unit {
+  margin-top: 0.45rem;
+  max-width: 15ch;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--bone-2);
+}
+
+.lane__chart {
+  position: relative;
+  container-type: size;
+  height: clamp(64px, 13svh, 150px);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.lane__chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(-6px calc(100% - var(--reveal)) -2px -6px);
+  transition: clip-path 420ms var(--ease-out);
+}
+
+.lane__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.lane--generated .lane__line {
+  stroke: var(--bone-2);
+}
+
+.lane--generated .lane__area {
+  fill: rgba(169, 164, 155, 0.08);
+}
+
+.lane--engineered .lane__line {
+  stroke: var(--accent-light);
+}
+
+.lane--engineered .lane__area {
+  fill: rgba(120, 135, 255, 0.14);
+}
+
+.lane__head-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqh));
+  transition: transform 420ms var(--ease-out);
+}
+
+.lane--generated .lane__head-dot {
+  background: var(--hot);
+}
+
+.lane--engineered .lane__head-dot {
+  background: var(--accent-light);
+}
+
+.lane__event {
+  min-height: 2.9em;
+  font-size: clamp(0.92rem, 1.2vw, 1.02rem);
+  line-height: 1.45;
+  color: var(--bone);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lane__event {
+    animation: event-in 360ms var(--ease-out) both;
+  }
+}
+
+@keyframes event-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(4px);
+  }
+}
+
+.timelines__note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--bone-2);
+}
+
+.timelines__verdict {
+  padding-top: clamp(4rem, 10vw, 7rem);
+}
+
+.timelines__verdict-line {
+  max-width: 13ch;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 720;
+  font-stretch: 112%;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.timelines__verdict-text {
+  margin-top: 1.5rem;
+  max-width: 38rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+
+.timelines__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 599px) {
+  .timelines__track {
+    height: 280vh;
+  }
+  .lane__unit {
+    font-size: 0.64rem;
+  }
+  .timelines__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Phones get the headline facts; the detail stays one tap away on the live sites and the Lab. */
+@media (max-width: 599px) {
+  .work__points,
+  .lab-teaser__summary {
+    display: none;
+  }
 }

@@ -90,7 +90,7 @@ export const labProjects: LabProject[] = [
     id: 'chatgpt',
     title: 'Ask the CV',
     summary:
-      'Retrieval-augmented chat over my own documents. Keyword retrieval picks the relevant passages, and the OpenAI key never leaves an AWS Lambda proxy.',
+      'Retrieval-augmented chat over the CV and project documents. Keyword retrieval picks the relevant passages, and the OpenAI key never leaves an AWS Lambda proxy.',
     facts: ['Keyword retrieval', 'Lambda proxy', 'Amplify hosting'],
     stack: ['OpenAI API', 'AWS Lambda', 'Amplify'],
   },

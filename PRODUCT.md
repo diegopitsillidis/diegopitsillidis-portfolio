@@ -44,7 +44,7 @@ One engineer who owns the whole job, from the first design to the ad account: a 
 ## Brand Commitments
 
 - Name: Diego Pitsillidis. Domain: diegopitsillidis.com.
-- Voice: plain, direct, first person, no hype. Claims are specific and checkable.
+- Voice: plain, direct, no hype. Avoid "I" and repeating the name; describe the work and the outcome instead (decided 2026-12-13). Claims are specific and checkable; illustrative figures are labelled as such.
 
 ## Evidence on Hand
 

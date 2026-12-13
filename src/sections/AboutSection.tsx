@@ -18,16 +18,16 @@ export default function AboutSection({ headingLevel = 2 }: { headingLevel?: 1 | 
         </figure>
         <div className="about__text">
           <Heading id="about-title" className="section__title">
-            I like software that is correct first, then fast, then beautiful, and I don’t stop at the first one.
+            Software should be correct first, then fast, then beautiful, and good work doesn’t stop at the first.
           </Heading>
           <p>
-            I’m a full-stack software developer with a First Class Honours degree in Computer Application Development.
-            Day to day I work across .NET, Angular, React and AWS, building production systems with test-driven
-            development and CI/CD pipelines that won’t ship broken code.
+            Full-stack software developer with a First Class Honours degree in Computer Application Development. Day-to-day
+            work spans .NET, Angular, React and AWS: production systems built with test-driven development and CI/CD
+            pipelines that won’t ship broken code.
           </p>
           <p>
-            Outside the day job I build and run websites for businesses in Cyprus and beyond, so I know what happens
-            after launch too: rankings, ad accounts, conversion rates and the questions customers actually ask.
+            Alongside that: building and running websites for businesses in Cyprus, so what happens after launch is
+            familiar too: rankings, ad accounts and conversion rates.
           </p>
           <dl className="about__skills">
             {skills.map((s) => (

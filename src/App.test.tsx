@@ -34,6 +34,15 @@ test('home page shows the client sites and the services offer', () => {
   ).toBeInTheDocument();
 });
 
+test('home page tells the two-timelines story with an illustrative label', () => {
+  renderAt('/');
+  expect(
+    screen.getByRole('heading', { level: 2, name: /Anyone can generate a website now/ }),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/Illustrative figures/)).toBeInTheDocument();
+  expect(screen.getByText('Both looked finished on launch day.')).toBeInTheDocument();
+});
+
 test('unknown routes render the not-found page', () => {
   renderAt('/nope');
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(

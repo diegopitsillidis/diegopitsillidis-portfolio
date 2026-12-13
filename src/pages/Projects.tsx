@@ -73,10 +73,10 @@ export default function Projects() {
       <section className="section lab-close on-ink" aria-labelledby="lab-close-title">
         <div className="section__inner">
           <h2 id="lab-close-title" className="section__title">
-            I build client sites the same way.
+            Client sites are built the same way.
           </h2>
           <p className="section__intro">
-            Tested, measured and finished properly. See the sites I’ve shipped, or tell me about yours.
+            Tested, measured and finished properly, in React or on Shopify. See the sites already live, or start yours.
           </p>
           <div className="lab-close__actions">
             <Link to="/#contact" className="btn btn--accent btn--lg">
