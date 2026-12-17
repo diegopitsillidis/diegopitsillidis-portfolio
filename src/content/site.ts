@@ -34,15 +34,15 @@ export const clientProjects: ClientProject[] = [
     name: 'Chipmunk Growth Engine',
     domain: 'chipmunkgrowthengine.com',
     url: 'https://chipmunkgrowthengine.com',
-    kind: 'SaaS marketing site',
+    kind: 'AI marketing agency site',
     summary:
-      'Marketing automation for Shopify stores and agencies: ad creative testing, SEO, reels and page A/B tests, where nothing spends without your approval.',
+      'An AI marketing agency for small businesses, run open-book: AI drafts the SEO articles, videos and ads, engineers check every piece, and results are measured on the client’s own numbers.',
     points: [
-      'Hand-built static HTML, CSS and JS with no framework: fast by construction.',
-      'Strict Content-Security-Policy and security headers, structured data on every page, and a sitemap of keyword-targeted landing pages.',
-      'Early-access lead capture and a 10-question growth-plan quiz with a no-JS fallback.',
+      'A scroll-driven demo turns a 30-second AI site into one that brings clients, scene by scene: SEO, content, video, tested ads and an approval step.',
+      'Hand-built HTML, CSS and JavaScript on Cloudflare, with a strict Content-Security-Policy, structured data and about 20 keyword-targeted landing pages.',
+      'Newsreel and reel videos lazy-load behind posters so the page stays fast, and the quote form routes each visitor by business type.',
     ],
-    stack: ['HTML', 'CSS', 'JavaScript', 'Schema.org', 'Cloudflare'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Schema.org', 'Cloudflare', 'Clarity'],
   },
   {
     id: 'chipmunk-deals',
